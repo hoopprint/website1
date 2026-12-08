@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Form Shooting Fundamentals | Hoop-Print Practice</title>
+<title>Form Shooting | Hoop-Print Practice</title>
 <meta name="description" content="Learn the Form Shooting Fundamentals, then train with Hoop-Print's audio-guided basketball workout.">
 <style>
 * {
@@ -1030,12 +1030,37 @@ h1 {
 .status{margin-bottom:20px}
 .detail-footer{margin:60px 0 10px;text-align:center;font-size:11px;letter-spacing:2px;color:#7d8ba1}
 @media(max-width:600px){.workout-detail{padding-top:18px}.detail-title{letter-spacing:-2px}.play-button{width:96px;height:96px}}
+
+.voice-workouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:0;margin-top:28px}
+.voice-workout{min-width:0;border:0;border-top:1px solid var(--hp-line);padding:24px 0 12px;background:transparent}
+.voice-workout h3{margin:0 0 6px;font-size:22px}
+.voice-type{font-size:11px;letter-spacing:1.5px;color:#8fc2ff;font-weight:800;margin-bottom:18px}
+.voice-workout.female .voice-type{color:#d1a0f5}
+.voice-workout audio{display:none}
+.training-controls{display:grid;grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr);align-items:center;gap:10px;margin:20px 0}
+.training-controls button{font:inherit;color:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:64px;border:0;background:transparent;border-radius:0;padding:10px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:12px}
+.training-controls button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.training-controls button:active{transform:scale(.96)}
+.training-controls .training-play{width:88px;height:88px;border:0;border-radius:50%;background:linear-gradient(140deg, #0a62e8, #329dff 58%, #8cddff);color:white;font-size:12px;transition:transform .18s ease,filter .18s ease}
+.female .training-controls .training-play{background:linear-gradient(140deg, #6c2dba, #a44be3 58%, #d597f4)}
+@media(hover:hover){.training-controls button:hover{color:#8fc2ff}.training-controls .training-play:hover{color:#fff;filter:brightness(1.1);transform:scale(1.045)}}
+.training-controls svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.training-controls .training-play svg{width:32px;height:32px;fill:currentColor;stroke:none}
+.training-progress{height:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.training-progress span{display:block;height:100%;width:0;background:#329dff}
+.female .training-progress span{background:#b36be8}
+.training-time{display:flex;justify-content:space-between;font-size:12px;font-variant-numeric:tabular-nums;color:#b8c4d5;margin-top:8px}
+@media(max-width:600px){.voice-workout{padding:22px 0 12px}.training-controls{grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr);gap:8px}}
+@media(max-width:350px){.training-controls{grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);gap:4px}.training-controls .training-play{width:72px;height:72px}.voice-workout{padding:20px 0 10px}}
+@media(prefers-reduced-motion:reduce){.training-controls button:active,.training-controls .training-play:hover{transform:none}.training-controls .training-play{transition:none}}
+.voice-error{font-size:12px;color:#ffb5b5;margin-top:10px}
+@media(max-width:600px){.voice-workouts{grid-template-columns:1fr}}
 </style></head>
 <body><main class="app"><div class="workout-detail">
 <a class="home-button" href="practice.html">← ALL WORKOUTS</a>
-<div class="detail-eyebrow">HOOP-PRINT / PRACTICE / SHOOTING 02</div>
-<h1 class="detail-title">Form Shooting<br>Fundamentals</h1>
-<div class="detail-meta">2 MIN · BALL + HOOP · AUDIO-GUIDED</div>
+<div class="detail-eyebrow">HOOP-PRINT / PRACTICE / PREVIEW 01</div>
+<h1 class="detail-title">Form Shooting</h1>
+<div class="detail-meta">BALL + HOOP · AUDIO-GUIDED</div>
 <section class="detail-section" aria-labelledby="demo-title">
 <h2 id="demo-title">01 / Watch the demo</h2>
 <p class="detail-copy">Watch the movement first. Then put your phone down and follow your coach's audio cues.</p>
@@ -1044,14 +1069,35 @@ h1 {
 <section class="detail-section" aria-labelledby="train-title">
 <h2 id="train-title">02 / Start your workout</h2>
 <p class="detail-copy">Put your earbuds in. Press play and put your phone away. Your coach takes it from here.</p>
-<div class="audio-player">
-<input type="range" id="seek-bar" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Workout progress">
-<div class="time-row"><span id="current-time">0:00</span><span id="duration">0:00</span></div>
-<div class="audio-controls"><button class="skip-button" id="rewind-button" aria-label="Rewind 10 seconds">↶ 10</button><button class="play-button" id="play-button" aria-label="Play workout">▶</button><button class="skip-button" id="forward-button" aria-label="Fast forward 10 seconds">10 ↷</button></div>
-<div class="status" id="status" role="status">START WORKOUT</div>
-</div></section><div class="detail-footer">YOUR GAME. YOUR BLUEPRINT.</div>
+<div class="voice-workouts">
+  <div class="voice-workout">
+    <h3>Coach Brock</h3><div class="voice-type">MALE VOICE</div>
+    <audio preload="metadata" aria-label="Form Shooting with Coach Brock" src="audio/Vol1_Male_01_Form_Shooting_Brock.mp3"></audio>
+    <div class="training-progress" aria-hidden="true"><span></span></div>
+    <div class="training-time"><span class="elapsed">0:00</span><span class="duration">--:--</span></div>
+    <div class="training-controls" role="group" aria-label="Workout playback controls">
+      <button type="button" class="training-restart" aria-label="Start from beginning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Restart</button>
+      <button type="button" class="training-play" aria-label="Play workout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l12-7z"/></svg><span>Play</span></button>
+      <button type="button" class="training-rewind" aria-label="Rewind 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/><path d="M9 10v5m3-5h3v5h-3z"/></svg>Back 10s</button>
+    </div>
+    <div class="voice-error" role="status" hidden></div>
+  </div>
+  <div class="voice-workout female">
+    <h3>Coach Cassidy</h3><div class="voice-type">FEMALE VOICE</div>
+    <audio preload="metadata" aria-label="Form Shooting with Coach Cassidy" src="audio/Vol1_Female_01_Form_Shooting_Cassidy.mp3"></audio>
+    <div class="training-progress" aria-hidden="true"><span></span></div>
+    <div class="training-time"><span class="elapsed">0:00</span><span class="duration">--:--</span></div>
+    <div class="training-controls" role="group" aria-label="Workout playback controls">
+      <button type="button" class="training-restart" aria-label="Start from beginning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Restart</button>
+      <button type="button" class="training-play" aria-label="Play workout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l12-7z"/></svg><span>Play</span></button>
+      <button type="button" class="training-rewind" aria-label="Rewind 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/><path d="M9 10v5m3-5h3v5h-3z"/></svg>Back 10s</button>
+    </div>
+    <div class="voice-error" role="status" hidden></div>
+  </div>
+</div>
+<p class="detail-copy" style="font-size:12px">Voices are AI-generated.</p>
+</section><div class="detail-footer">YOUR GAME. YOUR BLUEPRINT.</div>
 </div></main>
-<audio id="coach-audio" preload="metadata" src="audio/Drill_2_form_shooting_fundamentals.mp3"></audio>
 <script>
 // YouTube demonstration video ID.
 const YOUTUBE_VIDEO_ID = "t7ciq_x4138";
@@ -1065,28 +1111,50 @@ if (/^[a-zA-Z0-9_-]{11}$/.test(YOUTUBE_VIDEO_ID)) {
   iframe.allowFullscreen = true;
   videoShell.replaceChildren(iframe);
 }
-const audio = document.getElementById('coach-audio');
-const playButton = document.getElementById('play-button');
-const seekBar = document.getElementById('seek-bar');
-const status = document.getElementById('status');
-const currentTimeDisplay = document.getElementById('current-time');
-const durationDisplay = document.getElementById('duration');
-function formatTime(seconds) { if (!Number.isFinite(seconds)) return '0:00'; return Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0'); }
-playButton.addEventListener('click',async()=>{
-  try { if(audio.paused){
-    // Stop the demonstration before audio coaching starts.
+const tracks = [...document.querySelectorAll('.voice-workout audio')];
+const formatTime = seconds => Number.isFinite(seconds)
+  ? Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0') : '--:--';
+tracks.forEach(track => {
+  const card = track.closest('.voice-workout');
+  const play = card.querySelector('.training-play');
+  const icon = play.querySelector('svg path');
+  const label = play.querySelector('span');
+  const message = card.querySelector('.voice-error');
+  function sync() {
+    const playing = !track.paused && !track.ended;
+    label.textContent = playing ? 'Pause' : 'Play';
+    play.setAttribute('aria-label', playing ? 'Pause workout' : 'Play workout');
+    icon.setAttribute('d', playing ? 'M6 5h4v14H6z M14 5h4v14h-4z' : 'M8 5v14l12-7z');
+    card.querySelector('.elapsed').textContent = formatTime(track.currentTime);
+    card.querySelector('.duration').textContent = formatTime(track.duration);
+    card.querySelector('.training-progress span').style.width = Number.isFinite(track.duration) && track.duration > 0 ? (100 * track.currentTime / track.duration) + '%' : '0%';
+  }
+  function showError() {
+    message.textContent = 'Audio unavailable — check the MP3 file or try again.';
+    message.hidden = false;
+    sync();
+  }
+  play.addEventListener('click', async () => {
+    if (!track.paused) { track.pause(); return; }
+    message.hidden = true;
+    tracks.forEach(other => { if (other !== track) other.pause(); });
+    try { await track.play(); } catch (error) { if (error.name !== 'AbortError') showError(); }
+  });
+  card.querySelector('.training-rewind').addEventListener('click', () => {
+    if (track.readyState > 0) track.currentTime = Math.max(0, track.currentTime - 10);
+  });
+  card.querySelector('.training-restart').addEventListener('click', () => {
+    if (track.readyState > 0) track.currentTime = 0;
+  });
+  track.addEventListener('play', () => {
+    tracks.forEach(other => { if (other !== track) other.pause(); });
     const frame = videoShell.querySelector('iframe');
-    if(frame) frame.src = frame.src;
-    await audio.play();
-  } else audio.pause(); }
-  catch(error){ console.error(error);status.textContent='AUDIO ERROR — CHECK MP3 FILE'; }
+    if (frame) frame.src = frame.src;
+    sync();
+  });
+  ['pause','ended','timeupdate','loadedmetadata','durationchange','seeked'].forEach(event => track.addEventListener(event, sync));
+  track.addEventListener('error', showError);
+  if (track.error) showError();
+  sync();
 });
-document.getElementById('rewind-button').addEventListener('click',()=>{audio.currentTime=Math.max(0,audio.currentTime-10)});
-document.getElementById('forward-button').addEventListener('click',()=>{if(Number.isFinite(audio.duration)) audio.currentTime=Math.min(audio.duration,audio.currentTime+10)});
-seekBar.addEventListener('input',()=>{if(Number.isFinite(audio.duration)&&audio.duration>0) audio.currentTime=(Number(seekBar.value)/100)*audio.duration});
-audio.addEventListener('loadedmetadata',()=>{durationDisplay.textContent=formatTime(audio.duration)});
-audio.addEventListener('timeupdate',()=>{currentTimeDisplay.textContent=formatTime(audio.currentTime);if(Number.isFinite(audio.duration)&&audio.duration>0)seekBar.value=(audio.currentTime/audio.duration)*100});
-audio.addEventListener('play',()=>{playButton.textContent='Ⅱ';playButton.setAttribute('aria-label','Pause workout');status.textContent='WORKOUT IN PROGRESS'});
-audio.addEventListener('pause',()=>{if(!audio.ended){playButton.textContent='▶';playButton.setAttribute('aria-label','Play workout');status.textContent='PAUSED'}});
-audio.addEventListener('ended',()=>{playButton.textContent='✓';status.textContent='BLUEPRINT COMPLETE';seekBar.value=100;currentTimeDisplay.textContent=formatTime(audio.duration)});
 </script></body></html>
