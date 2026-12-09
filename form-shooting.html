@@ -1129,6 +1129,63 @@ h1 {
         letter-spacing: .8px;
     }
 }
+
+
+/* Early access — same styling as practice.html, scoped to this form */
+#lead-signup {
+    margin-top: 48px !important;
+    padding: 30px 0 38px !important;
+    border: 0 !important;
+    border-top: 2px solid #fff !important;
+    border-bottom: 1px solid var(--hp-line, rgba(255,255,255,.16)) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+#lead-signup .lead-context { color:#8fc2ff; font-size:11px; font-weight:800; letter-spacing:2px; }
+#lead-signup #lead-title { margin:8px 0 0; font-size:clamp(36px,5vw,64px); font-weight:900; letter-spacing:-1.5px; line-height:1.05; text-transform:uppercase; color:#fff; }
+#lead-signup .lead-eyebrow { margin:12px 0 0; color:#d4e5f8; opacity:1; font-size:clamp(15px,1.5vw,19px); font-weight:500; letter-spacing:.2px; line-height:1.5; }
+#lead-signup #lead-form { display:flex; flex-direction:column; gap:22px; max-width:850px; margin-top:20px; }
+.preferences-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.preference-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.preference-field label { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,.78); }
+.preference-field select, .preference-field input { width: 100%; min-height: 48px; padding: 12px 14px; background: #08111d; border: 1px solid rgba(255,255,255,.28); color: #fff; font-size: 16px; border-radius: 3px; }
+.preference-field select:focus-visible, .preference-field input:focus-visible { outline: 2px solid var(--hp-blue-soft); outline-offset: 2px; }
+#lead-submit { align-self: flex-start; min-width: 250px; border-radius: 3px; font-size: 12px; letter-spacing: 1px; }
+@media (max-width: 700px) { .preferences-grid { grid-template-columns: 1fr; } #lead-submit { width: 100%; min-width: 0; } }
+
+.optional-preferences {
+    border-top: 1px solid var(--hp-line);
+    border-bottom: 1px solid var(--hp-line);
+}
+.optional-preferences summary {
+    cursor: pointer;
+    padding: 16px 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    min-height: 48px;
+}
+.optional-preferences summary span {
+    margin-left: 8px;
+    color: #a5afbd;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+.preferences-note { color: #a5afbd; font-size: 13px; line-height: 1.5; margin: 0 0 16px; }
+.optional-preferences .preferences-grid { padding-bottom: 20px; }
+.lead-note { color: #a5afbd; }
+#lead-submit { background: #0064d6; }
+#lead-submit:hover { background: #0059c2; }
+#lead-signup #lead-submit { border:0; background:#0064d6; color:#fff; min-height:49px; padding:14px 16px; font-weight:800; cursor:pointer; }
+#lead-signup #lead-submit:hover { background:#0059c2; }
+#lead-signup #lead-submit:disabled { opacity:.5; cursor:default; }
+#lead-signup .lead-status { min-height:18px; margin-top:12px; color:#aaa; font-size:12px; }
+#lead-signup .lead-status.success { color:#fff; }
+#lead-signup .lead-note { margin-top:12px; color:#a5afbd; font-size:10px; line-height:1.5; }
+#lead-signup summary:focus-visible, #lead-signup button:focus-visible { outline:2px solid #8fc2ff; outline-offset:4px; }
+@media(max-width:700px) { #lead-signup { margin-top:36px !important; } }
+	
 </style></head>
 <body><main class="app"><div class="workout-detail">
 <header class="workout-header">
@@ -1188,8 +1245,196 @@ h1 {
     <div class="voice-error" role="status" hidden></div>
   </div>
 </div>
-<p class="detail-copy" style="font-size:12px">Voices are AI-generated.</p>
-</section><div class="detail-footer">YOUR GAME. YOUR BLUEPRINT.</div>
+</section>
+
+
+<section class="lead-box" id="lead-signup" aria-labelledby="lead-title">
+            <div class="lead-context">READY FOR MORE?</div>
+            <h2 class="lead-title" id="lead-title">Get Early Access</h2>
+            <p class="lead-eyebrow">Join the waitlist and get the complete Blueprint Volume 1 when it's released (limited free copies).</p>
+            <form class="lead-form" id="lead-form">
+                <div class="preference-field email-field">
+                    <label for="lead-email">Email Address (Required)</label>
+                    <input class="lead-input" id="lead-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+                </div>
+                <details class="optional-preferences">
+                    <summary>Personalize your training <span>OPTIONAL</span></summary>
+                    <p class="preferences-note">Tell us about your game and training preferences, or join with just your email.</p>
+                    <div class="preferences-grid">
+                    <div class="preference-field"><label for="position">Preferred Position</label>
+        <select id="position" name="position">
+            <option value="" selected>No preference</option>
+            <option value="guard">Guard</option>
+            <option value="wing">Wing</option>
+            <option value="big">Forward / Center</option>
+            <option value="any">Positionless / Not Sure</option>
+        </select></div>
+
+        <div class="preference-field"><label for="level">Skill Level</label>
+        <select id="level" name="level">
+            <option value="" selected>No preference</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+        </select></div>
+
+        <div class="preference-field"><label for="style">Playing Style</label>
+        <select id="style" name="style">
+            <option value="" selected>No preference</option>
+            <option value="shot_creator">Shot Creator</option>
+            <option value="shooter">Shooter</option>
+            <option value="slasher">Slasher</option>
+            <option value="playmaker">Playmaker</option>
+            <option value="all_around">All-Around</option>
+        </select></div>
+
+        <div class="preference-field"><label for="goal">What Do You Want to Improve?</label>
+        <select id="goal" name="goal">
+            <option value="" selected>No preference</option>
+            <option value="ball_handling">Ball Handling</option>
+            <option value="shooting">Shooting</option>
+            <option value="finishing">Finishing</option>
+            <option value="footwork">Footwork</option>
+        </select></div>
+
+        <div class="preference-field"><label for="equipment">Available Equipment</label>
+        <select id="equipment" name="equipment">
+            <option value="" selected>No preference</option>
+            <option value="none">No ball or basket</option>
+            <option value="ball_only">Ball only</option>
+            <option value="ball_basket">Ball + Basket</option>
+            <option value="ball_basket_partners">Ball + Basket + Partner(s)</option>
+        </select></div>
+
+        <div class="preference-field"><label for="music">What Do You Like to Train To? (Optional)</label>
+        <select id="music" name="music">
+            <option value="">No preference</option>
+            <option value="none">No music</option>
+            <option value="hip_hop">Hip-Hop / Rap</option>
+            <option value="r_and_b">R&amp;B</option>
+            <option value="pop">Pop</option>
+            <option value="rock">Rock</option>
+            <option value="edm">EDM / Dance</option>
+            <option value="afrobeats">Afrobeats</option>
+            <option value="latin">Latin / Reggaeton</option>
+            <option value="country">Country</option>
+            <option value="indie">Alternative / Indie</option>
+            <option value="other">Other</option>
+        </select></div>
+                </div>
+                </details>
+                <button class="lead-submit" id="lead-submit" type="submit">Join Waitlist</button>
+            </form>
+            <div class="lead-status" id="lead-status" aria-live="polite"></div>
+            <div class="lead-note">By submitting, you agree to receive Hoop-Print workout and product updates. Unsubscribe anytime.</div>
+        </section>
+<script>
+(() => {
+const API_BASE = "https://hoopprint-api.4gbvj7hgbr.workers.dev";
+const leadForm = document.getElementById("lead-form");
+const leadEmail = document.getElementById("lead-email");
+const leadSubmit = document.getElementById("lead-submit");
+const leadStatus = document.getElementById("lead-status");
+leadForm.addEventListener(
+    "submit",
+    async event => {
+
+        event.preventDefault();
+
+        const email =
+            leadEmail.value.trim().toLowerCase();
+
+        if (!email) {
+            return;
+        }
+
+        const profile = Object.fromEntries(new FormData(leadForm));
+        delete profile.email;
+        // Do not send unanswered optional preferences.
+        for (const key of Object.keys(profile)) {
+            if (profile[key] === "") delete profile[key];
+        }
+
+        leadSubmit.disabled = true;
+
+        leadSubmit.textContent =
+            "SAVING...";
+
+        leadStatus.textContent = "";
+
+        leadStatus.classList.remove("success");
+
+
+        try {
+
+            const response =
+                await fetch(
+                    `${API_BASE}/leads`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            email: email,
+                            source: "practice_library",
+                            ...profile
+                        })
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.error ||
+                    "Unable to save email."
+                );
+            }
+
+
+            leadForm.reset();
+            leadForm.querySelector(".optional-preferences").open = false;
+
+            leadStatus.textContent =
+                "You're in. We'll reach out when it's ready.";
+
+            leadStatus.classList.add(
+                "success"
+            );
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+            leadStatus.textContent =
+                "Something went wrong. Please try again.";
+        }
+
+        finally {
+
+            leadSubmit.disabled = false;
+
+            leadSubmit.textContent =
+                "Join Waitlist";
+        }
+
+    }
+);
+})();
+</script>
+
+	
+	<div class="detail-footer">YOUR GAME. YOUR BLUEPRINT.</div>
 </div></main>
 <script>
 // YouTube demonstration video ID.
