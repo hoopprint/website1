@@ -989,6 +989,70 @@ h1 {
 #lead-submit { align-self: flex-start; min-width: 250px; border-radius: 3px; font-size: 12px; letter-spacing: 1px; }
 @media (max-width: 700px) { .preferences-grid { grid-template-columns: 1fr; } #lead-submit { width: 100%; min-width: 0; } }
 
+/* Targeted logo, workout CTA and early-access form updates */
+.practice-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+.practice-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+.practice-logo-link { display: inline-flex; flex: 0 0 auto; }
+.practice-logo { display: block; width: 52px; height: auto; }
+.practice-brand .practice-kicker { margin: 0; flex-wrap: wrap; }
+.hero-cta {
+    align-self: flex-start;
+    gap: 20px;
+    min-height: 52px;
+    max-width: 100%;
+    background: #0064d6;
+}
+.hero-cta:hover, .hero-cta:focus-visible { background: #0059c2; }
+.optional-preferences {
+    border-top: 1px solid var(--hp-line);
+    border-bottom: 1px solid var(--hp-line);
+}
+.optional-preferences summary {
+    cursor: pointer;
+    padding: 16px 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    min-height: 48px;
+}
+.optional-preferences summary span {
+    margin-left: 8px;
+    color: #a5afbd;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+.preferences-note { color: #a5afbd; font-size: 13px; line-height: 1.5; margin: 0 0 16px; }
+.optional-preferences .preferences-grid { padding-bottom: 20px; }
+.lead-note { color: #a5afbd; }
+#lead-submit { background: #0064d6; }
+#lead-submit:hover { background: #0059c2; }
+.practice-logo-link:focus-visible, .hero-cta:focus-visible,
+.optional-preferences summary:focus-visible, #lead-submit:focus-visible {
+    outline: 2px solid var(--hp-blue-soft);
+    outline-offset: 4px;
+}
+@media (max-width: 700px) {
+    .practice-header { gap: 12px; }
+    .practice-brand { gap: 10px; }
+    .practice-logo { width: 40px; }
+    .practice-brand .practice-kicker { gap: 4px 6px; font-size: 10px; letter-spacing: 1px; }
+    .practice-header .home-button { font-size: 10px; letter-spacing: .4px; text-align: right; }
+    .hero { min-height: 0; }
+    .hero-cta { width: 100%; }
+}
+@media (max-width: 380px) {
+    .practice-header { flex-wrap: wrap; }
+}
 </style>
 	
 </head>
@@ -1001,20 +1065,21 @@ h1 {
     <!-- LIBRARY -->
     <section id="library-screen">
 
-	 <a class="home-button" href="https://hoopprint.com/">
-	    <span aria-hidden="true">←</span>
-	    BACK TO HOOP-PRINT
-	</a>
-
-        <div class="practice-kicker">
-            <span>HOOP-PRINT</span><span class="slash">/</span><span>PRACTICE</span>
-        </div>
+	 <header class="practice-header">
+            <div class="practice-brand">
+                <a class="practice-logo-link" href="https://hoopprint.com/" aria-label="Hoop-Print home">
+                    <img class="practice-logo" src="hp_logo_white.png" alt="Hoop-Print" width="2600" height="3434">
+                </a>
+                <div class="practice-kicker">
+                    <span>HOOP-PRINT</span><span class="slash">/</span><span>PRACTICE</span>
+                </div>
+            </div>
+            <a class="home-button" href="https://hoopprint.com/">
+                <span aria-hidden="true">←</span> BACK TO HOOP-PRINT
+            </a>
+        </header>
 
         <div class="hero">
-
-            <div class="eyebrow">
-                AUDIO-GUIDED TRAINING
-            </div>
 
             <h1>
                 Coach in<br>
@@ -1026,6 +1091,8 @@ h1 {
                 Press play, put the phone down, and get to work.
             </div>
 
+            <a class="hero-cta" href="form-shooting.html">START FREE WORKOUT <span aria-hidden="true">→</span></a>
+
             <!-- MEET YOUR COACHES: voice introductions -->
             <section class="coach-previews" aria-labelledby="coach-previews-title">
                 <div class="coach-previews-heading" id="coach-previews-title">/ MEET YOUR COACHES</div>
@@ -1036,7 +1103,6 @@ h1 {
                         <div class="coach-preview-copy">
                             <div class="coach-preview-name">Coach Brock</div>
                             <div class="coach-preview-type">MALE VOICE</div>
-                            <div class="coach-preview-status" data-status="brock" aria-live="polite">LISTEN TO INTRO</div>
                         </div>
                     </div>
                     <div class="coach-preview-card coach-preview-card--female">
@@ -1045,11 +1111,9 @@ h1 {
                         <div class="coach-preview-copy">
                             <div class="coach-preview-name">Coach Cassidy</div>
                             <div class="coach-preview-type">FEMALE VOICE</div>
-                            <div class="coach-preview-status" data-status="cassidy" aria-live="polite">LISTEN TO INTRO</div>
                         </div>
                     </div>
                 </div>
-                <div class="coach-preview-tagline">Voices are AI-generated</div>
                 <audio id="voice-preview-audio" preload="none"></audio>
             </section>
 
@@ -1075,16 +1139,20 @@ h1 {
 
         <!-- COMBINED WAITLIST AND PLAYER PREFERENCES -->
         <section class="lead-box" id="lead-signup" aria-labelledby="lead-title">
-            <h2 class="lead-title" id="lead-title">Begin Your Training Journey</h2>
-            <p class="lead-eyebrow">Join the waitlist and get the complete Blueprint Volume 1 when it's released (limited free copies). Tell us about your game and training preferences.</p>
+            <h2 class="lead-title" id="lead-title">Get Early Access</h2>
+            <p class="lead-eyebrow">Join the waitlist and get the complete Blueprint Volume 1 when it's released (limited free copies).</p>
             <form class="lead-form" id="lead-form">
                 <div class="preference-field email-field">
                     <label for="lead-email">Email Address (Required)</label>
                     <input class="lead-input" id="lead-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
                 </div>
-                <div class="preferences-grid">
+                <details class="optional-preferences">
+                    <summary>Personalize your training <span>OPTIONAL</span></summary>
+                    <p class="preferences-note">Tell us about your game and training preferences, or join with just your email.</p>
+                    <div class="preferences-grid">
                     <div class="preference-field"><label for="position">Preferred Position</label>
         <select id="position" name="position">
+            <option value="" selected>No preference</option>
             <option value="guard">Guard</option>
             <option value="wing">Wing</option>
             <option value="big">Forward / Center</option>
@@ -1093,13 +1161,15 @@ h1 {
 
         <div class="preference-field"><label for="level">Skill Level</label>
         <select id="level" name="level">
+            <option value="" selected>No preference</option>
             <option value="beginner">Beginner</option>
-            <option value="intermediate" selected>Intermediate</option>
+            <option value="intermediate">Intermediate</option>
             <option value="advanced">Advanced</option>
         </select></div>
 
         <div class="preference-field"><label for="style">Playing Style</label>
         <select id="style" name="style">
+            <option value="" selected>No preference</option>
             <option value="shot_creator">Shot Creator</option>
             <option value="shooter">Shooter</option>
             <option value="slasher">Slasher</option>
@@ -1109,6 +1179,7 @@ h1 {
 
         <div class="preference-field"><label for="goal">What Do You Want to Improve?</label>
         <select id="goal" name="goal">
+            <option value="" selected>No preference</option>
             <option value="ball_handling">Ball Handling</option>
             <option value="shooting">Shooting</option>
             <option value="finishing">Finishing</option>
@@ -1117,9 +1188,10 @@ h1 {
 
         <div class="preference-field"><label for="equipment">Available Equipment</label>
         <select id="equipment" name="equipment">
+            <option value="" selected>No preference</option>
             <option value="none">No ball or basket</option>
             <option value="ball_only">Ball only</option>
-            <option value="ball_basket" selected>Ball + Basket</option>
+            <option value="ball_basket">Ball + Basket</option>
             <option value="ball_basket_partners">Ball + Basket + Partner(s)</option>
         </select></div>
 
@@ -1139,6 +1211,7 @@ h1 {
             <option value="other">Other</option>
         </select></div>
                 </div>
+                </details>
                 <button class="lead-submit" id="lead-submit" type="submit">Join Waitlist</button>
             </form>
             <div class="lead-status" id="lead-status" aria-live="polite"></div>
@@ -1660,6 +1733,10 @@ leadForm.addEventListener(
 
         const profile = Object.fromEntries(new FormData(leadForm));
         delete profile.email;
+        // Do not send unanswered optional preferences.
+        for (const key of Object.keys(profile)) {
+            if (profile[key] === "") delete profile[key];
+        }
 
         leadSubmit.disabled = true;
 
@@ -1707,6 +1784,7 @@ leadForm.addEventListener(
 
 
             leadForm.reset();
+            leadForm.querySelector(".optional-preferences").open = false;
 
             leadStatus.textContent =
                 "You're in. We'll reach out when it's ready.";
@@ -1755,9 +1833,11 @@ function updateVoicePreviewButtons() {
         button.textContent = playing ? "Ⅱ" : "▶";
         button.setAttribute("aria-pressed", String(playing));
         button.setAttribute("aria-label", `${playing ? "Pause" : "Play"} Coach ${name}'s introduction`);
-        document.querySelector(`[data-status="${voice}"]`).textContent =
-            playing ? "NOW PLAYING" : voice === activeVoice && voicePreviewAudio.currentTime > 0
+        const statusLabel = document.querySelector(`[data-status="${voice}"]`);
+        if (statusLabel) {
+            statusLabel.textContent = playing ? "NOW PLAYING" : voice === activeVoice && voicePreviewAudio.currentTime > 0
                 ? "PAUSED · PLAY TO RESUME" : "LISTEN TO INTRO";
+        }
     });
 }
 
@@ -1780,7 +1860,8 @@ voiceButtons.forEach(button => {
             await voicePreviewAudio.play();
         } catch (error) {
             console.error("Voice preview playback failed:", error);
-            document.querySelector(`[data-status="${voice}"]`).textContent = "AUDIO UNAVAILABLE";
+            const statusLabel = document.querySelector(`[data-status="${voice}"]`);
+            if (statusLabel) statusLabel.textContent = "AUDIO UNAVAILABLE";
         }
     });
 });
@@ -1791,7 +1872,7 @@ voicePreviewAudio.addEventListener("ended", () => {
     updateVoicePreviewButtons();
 });
 // Opening or playing a workout stops a voice introduction.
-document.querySelectorAll(".workout").forEach(card => {
+document.querySelectorAll(".workout, .hero-cta").forEach(card => {
     card.addEventListener("click", () => voicePreviewAudio.pause(), {capture:true});
 });
 audio.addEventListener("play", () => voicePreviewAudio.pause());
