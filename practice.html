@@ -989,6 +989,50 @@ h1 {
 #lead-submit { align-self: flex-start; min-width: 250px; border-radius: 3px; font-size: 12px; letter-spacing: 1px; }
 @media (max-width: 700px) { .preferences-grid { grid-template-columns: 1fr; } #lead-submit { width: 100%; min-width: 0; } }
 
+
+/* Practice design refresh — mobile-first brand and action hierarchy */
+.practice-header {
+    display:flex; align-items:center; justify-content:space-between;
+    gap:20px; padding:0 0 18px; border-bottom:1px solid var(--hp-line);
+}
+.practice-brand {display:inline-flex; align-items:center; gap:14px; color:#fff; text-decoration:none;}
+.practice-logo {display:block; width:52px; height:auto; flex:none;}
+.brand-copy {display:grid; gap:5px; font-size:13px; font-weight:900; letter-spacing:1.8px;}
+.brand-section {color:var(--hp-blue-soft); font-size:10px; letter-spacing:2.5px;}
+.practice-header .home-button {color:#aab7c6; border:0 !important; font-size:11px;}
+.hero {min-height:0; margin:clamp(42px,7vw,90px) 0 42px; justify-content:flex-start;}
+.hero .eyebrow {opacity:1; color:var(--hp-blue-soft); font-size:11px; line-height:1.5;}
+.hero-actions {width:min(100%, 360px); margin-top:26px;}
+.hero-cta {display:flex; justify-content:space-between; gap:16px; min-height:54px; margin:0; background:#0064d6; font-size:13px;}
+.hero-cta:hover,.hero-cta:focus-visible,.lead-submit:hover {background:#0059c2;}
+.hero-note {color:#a5afbd; margin:12px 0 0; font-size:10px; font-weight:700; letter-spacing:1px;}
+.coach-previews {margin-top:38px;}
+.coach-preview-card--female .coach-preview-play,.coach-preview-play {background:#0064d6;}
+.coach-preview-card--female .coach-preview-status {color:#82c8ff;}
+.coach-preview-tagline {color:#a5afbd;}
+.category-title {margin-top:0;}
+.workout-meta {line-height:1.5;}
+.lead-box {margin-top:48px !important;}
+#lead-form {gap:16px; max-width:620px;}
+.optional-preferences {border-top:1px solid var(--hp-line); border-bottom:1px solid var(--hp-line);}
+.optional-preferences summary {cursor:pointer; padding:17px 0; font-weight:700; font-size:14px; line-height:1.5;}
+.optional-preferences summary span {color:#a5afbd; font-size:10px; letter-spacing:1px; margin-left:8px;}
+.preferences-note {color:#a5afbd; font-size:13px; line-height:1.5; margin:0 0 16px;}
+.optional-preferences .preferences-grid {padding-bottom:20px;}
+#lead-submit {background:#0064d6;}
+.lead-note,.coming-soon,.footer {color:#a5afbd; opacity:1;}
+a:focus-visible,button:focus-visible,summary:focus-visible {outline:2px solid var(--hp-blue-soft); outline-offset:4px;}
+@media(max-width:700px) {
+    .practice-header {gap:12px; padding-bottom:14px;}
+    .practice-logo {width:40px;}
+    .practice-brand {gap:10px;}
+    .brand-copy {font-size:11px; letter-spacing:1.2px;}
+    .brand-section {font-size:9px;}
+    .hero {margin:36px 0 32px;}
+    .hero h1 {font-size:clamp(42px,13.5vw,58px); letter-spacing:-2.5px;}
+    .hero-actions {width:100%; max-width:none;}
+    .coach-previews {margin-top:32px;}
+}
 </style>
 	
 </head>
@@ -1001,29 +1045,33 @@ h1 {
     <!-- LIBRARY -->
     <section id="library-screen">
 
-	 <a class="home-button" href="https://hoopprint.com/">
-	    <span aria-hidden="true">←</span>
-	    BACK TO HOOP-PRINT
-	</a>
-
-        <div class="practice-kicker">
-            <span>HOOP-PRINT</span><span class="slash">/</span><span>PRACTICE</span>
-        </div>
+	 <header class="practice-header">
+            <a class="practice-brand" href="https://hoopprint.com/" aria-label="Hoop-Print home">
+                <img src="hp_logo_white.png" alt="" width="2600" height="3434" class="practice-logo">
+                <span class="brand-copy"><span>HOOP-PRINT</span><span class="brand-section">/ PRACTICE</span></span>
+            </a>
+            <a class="home-button" href="https://hoopprint.com/"><span aria-hidden="true">←</span> HOME</a>
+        </header>
 
         <div class="hero">
 
             <div class="eyebrow">
-                AUDIO-GUIDED TRAINING
+                AUDIO-GUIDED BASKETBALL TRAINING
             </div>
 
             <h1>
                 Coach in<br>
-                your ear
+                your ear.
             </h1>
 
             <div class="intro">
                 Guided basketball workouts built to help you train with purpose.
                 Press play, put the phone down, and get to work.
+            </div>
+
+            <div class="hero-actions">
+                <a class="hero-cta" href="form-shooting.html">START FREE WORKOUT <span aria-hidden="true">→</span></a>
+                <p class="hero-note">NO ACCOUNT REQUIRED · BALL + HOOP</p>
             </div>
 
             <!-- MEET YOUR COACHES: voice introductions -->
@@ -1063,28 +1111,32 @@ h1 {
 
         <!-- PREVIEW -->
         <section class="category" aria-labelledby="preview-title">
-            <div class="category-title" id="preview-title">Preview</div>
+            <h2 class="category-title" id="preview-title">Free training session</h2>
             <a class="workout" data-order="01" data-page="form-shooting.html"
                data-title="Form Shooting" href="form-shooting.html"
                style="text-decoration:none;color:inherit">
                 <div class="workout-name">Form Shooting</div>
-                <div class="workout-meta">BALL + HOOP · MALE / FEMALE AUDIO</div>
+                <div class="workout-meta">SHOOTING FUNDAMENTALS · BALL + HOOP · CHOOSE YOUR COACH</div>
                 <div class="workout-button">START WORKOUT →</div>
             </a>
         </section>
 
         <!-- COMBINED WAITLIST AND PLAYER PREFERENCES -->
         <section class="lead-box" id="lead-signup" aria-labelledby="lead-title">
-            <h2 class="lead-title" id="lead-title">Begin Your Training Journey</h2>
-            <p class="lead-eyebrow">Join the waitlist and get the complete Blueprint Volume 1 when it's released (limited free copies). Tell us about your game and training preferences.</p>
+            <h2 class="lead-title" id="lead-title">Get early access.</h2>
+            <p class="lead-eyebrow">Join the waitlist for Blueprint Volume 1 when it drops (limited free copies).</p>
             <form class="lead-form" id="lead-form">
                 <div class="preference-field email-field">
                     <label for="lead-email">Email Address (Required)</label>
                     <input class="lead-input" id="lead-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
                 </div>
-                <div class="preferences-grid">
+                <details class="optional-preferences">
+                    <summary>Personalize your training <span>OPTIONAL</span></summary>
+                    <p class="preferences-note">Tell us about your game if you want. You can join with just your email.</p>
+                    <div class="preferences-grid">
                     <div class="preference-field"><label for="position">Preferred Position</label>
         <select id="position" name="position">
+            <option value="" selected>No preference</option>
             <option value="guard">Guard</option>
             <option value="wing">Wing</option>
             <option value="big">Forward / Center</option>
@@ -1093,13 +1145,15 @@ h1 {
 
         <div class="preference-field"><label for="level">Skill Level</label>
         <select id="level" name="level">
+            <option value="" selected>No preference</option>
             <option value="beginner">Beginner</option>
-            <option value="intermediate" selected>Intermediate</option>
+            <option value="intermediate">Intermediate</option>
             <option value="advanced">Advanced</option>
         </select></div>
 
         <div class="preference-field"><label for="style">Playing Style</label>
         <select id="style" name="style">
+            <option value="" selected>No preference</option>
             <option value="shot_creator">Shot Creator</option>
             <option value="shooter">Shooter</option>
             <option value="slasher">Slasher</option>
@@ -1109,6 +1163,7 @@ h1 {
 
         <div class="preference-field"><label for="goal">What Do You Want to Improve?</label>
         <select id="goal" name="goal">
+            <option value="" selected>No preference</option>
             <option value="ball_handling">Ball Handling</option>
             <option value="shooting">Shooting</option>
             <option value="finishing">Finishing</option>
@@ -1117,9 +1172,10 @@ h1 {
 
         <div class="preference-field"><label for="equipment">Available Equipment</label>
         <select id="equipment" name="equipment">
+            <option value="" selected>No preference</option>
             <option value="none">No ball or basket</option>
             <option value="ball_only">Ball only</option>
-            <option value="ball_basket" selected>Ball + Basket</option>
+            <option value="ball_basket">Ball + Basket</option>
             <option value="ball_basket_partners">Ball + Basket + Partner(s)</option>
         </select></div>
 
@@ -1139,7 +1195,8 @@ h1 {
             <option value="other">Other</option>
         </select></div>
                 </div>
-                <button class="lead-submit" id="lead-submit" type="submit">Join Waitlist</button>
+                </details>
+                <button class="lead-submit" id="lead-submit" type="submit">JOIN WAITLIST <span aria-hidden="true">→</span></button>
             </form>
             <div class="lead-status" id="lead-status" aria-live="polite"></div>
             <div class="lead-note">By submitting, you agree to receive Hoop-Print workout and product updates. Unsubscribe anytime.</div>
@@ -1660,6 +1717,10 @@ leadForm.addEventListener(
 
         const profile = Object.fromEntries(new FormData(leadForm));
         delete profile.email;
+        // Preserve the existing API; omit unanswered preferences.
+        for (const key of Object.keys(profile)) {
+            if (!profile[key]) delete profile[key];
+        }
 
         leadSubmit.disabled = true;
 
@@ -1730,7 +1791,7 @@ leadForm.addEventListener(
             leadSubmit.disabled = false;
 
             leadSubmit.textContent =
-                "Join Waitlist";
+                "JOIN WAITLIST →";
         }
 
     }
