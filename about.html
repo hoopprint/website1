@@ -29,6 +29,73 @@
 		<meta name="description" content="Learn the story behind Hoop-Print and our mission to help basketball players build confidence through accessible AI-assisted audio coaching." />
 		<meta name="keywords" content="basketball coaching with AI voice audio workouts" />
 		<link rel="stylesheet" href="assets/css/main.css" />
+		<style>
+
+/* HOOP-PRINT HEADER LOGO */
+
+#header #logo.hp-image-logo {
+    background: transparent;
+    margin: 0 2rem;
+    padding: 24px 0;
+    flex-shrink: 0;
+}
+
+#header #logo.hp-image-logo::before {
+    display: none;
+    content: none;
+    background: none;
+}
+
+#header #logo.hp-image-logo a {
+    display: block;
+    border: 0;
+    padding: 0;
+    line-height: 1;
+    text-decoration: none;
+}
+
+#header #logo.hp-image-logo img {
+    display: block;
+    width: 86px;
+    height: auto;
+    transition: opacity .2s ease;
+}
+
+#header #logo.hp-image-logo a:hover img {
+    opacity: .8;
+}
+
+#header #logo.hp-image-logo a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 6px;
+}
+
+/* Tablet */
+
+@media screen and (max-width: 980px) {
+    #header #logo.hp-image-logo img {
+        width: 72px;
+    }
+
+    #header #logo.hp-image-logo {
+        padding: 20px 0;
+    }
+}
+
+/* Mobile */
+
+@media screen and (max-width: 736px) {
+    #header #logo.hp-image-logo img {
+        width: 56px;
+    }
+
+    #header #logo.hp-image-logo {
+        margin: 0;
+        padding: 18px 0;
+    }
+}
+
+</style>
 	</head>
 	<body class="is-preload">
 
@@ -49,13 +116,19 @@
     </ul>
   </nav>
 
-  <!-- Center Hoop Print Banner -->
-  <div id="logo">
-    <a href="https://hoopprint.com/">
-      Hoop<br />
-      <strong>Print</strong>
+  <!-- Center Hoop Print -->
+<!-- Hoop-Print Logo -->
+<div id="logo" class="hp-image-logo">
+    <a href="https://hoopprint.com/"
+       aria-label="Hoop-Print Home">
+        <img
+            src="hp_logo_white.png"
+            alt="Hoop-Print"
+            width="2600"
+            height="3434"
+        />
     </a>
-  </div>
+</div>
 
   <!-- Right Navigation -->
   <nav class="nav-right">
