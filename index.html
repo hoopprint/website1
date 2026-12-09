@@ -33,6 +33,79 @@ https://pixelarity.com/wide-angle
 		<meta name="description" content="Hoop-Print delivers AI voice-guided basketball workouts that help players build confidence, develop fundamentals, and train on demand. No app required." />
 		<meta name="keywords" content="basketball workouts and guided coaching using AI voice" />
 		<link rel="stylesheet" href="assets/css/main.css" />
+		<style>
+
+/* HOOP-PRINT HOMEPAGE LOGO */
+
+#header #logo.hp-image-logo {
+    background: transparent;
+    margin: 0 2rem;
+    padding: 24px 0;
+    flex-shrink: 0;
+}
+
+/* Remove the original blue banner triangle */
+
+#header #logo.hp-image-logo::before {
+    display: none;
+    content: none;
+    background: none;
+}
+
+/* Remove the original text banner styling */
+
+#header #logo.hp-image-logo a {
+    display: block;
+    border: 0;
+    padding: 0;
+    line-height: 1;
+    text-decoration: none;
+}
+
+/* Logo dimensions */
+
+#header #logo.hp-image-logo img {
+    display: block;
+    width: 86px;
+    height: auto;
+    transition: opacity .2s ease;
+}
+
+#header #logo.hp-image-logo a:hover img {
+    opacity: .8;
+}
+
+#header #logo.hp-image-logo a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 6px;
+}
+
+/* Tablet */
+
+@media screen and (max-width: 980px) {
+    #header #logo.hp-image-logo img {
+        width: 72px;
+    }
+
+    #header #logo.hp-image-logo {
+        padding: 20px 0;
+    }
+}
+
+/* Mobile */
+
+@media screen and (max-width: 736px) {
+    #header #logo.hp-image-logo img {
+        width: 56px;
+    }
+
+    #header #logo.hp-image-logo {
+        margin: 0;
+        padding: 18px 0;
+    }
+}
+
+</style>
 	</head>
 	<body class="is-preload">
 
@@ -77,36 +150,6 @@ https://pixelarity.com/wide-angle
 
 
 
-		<!-- Old Header -->
-
-	<!-- <header id="header" class="alt">
-  <nav class="nav-left">
-    <ul class="nav">
-      <li><a href="https://hoopprint.com/">Home</a></li>
-    </ul>
-  </nav>
-
-  <div id="logo">
-    <a href="https://hoopprint.com/">
-      Hoop<br />
-      <strong>Print</strong>
-    </a>
-  </div>
-
-  <nav class="nav-right">
-    <ul class="nav">
-      <li>
-        <a href="practice.html">Learn</a>
-        <ul class="dropdown">
-          <li><a href="about.html">About Hoop-Print</a></li>
-          <li><a href="practice.html">Practice</a></li>
-        </ul>
-      </li>
-    </ul>
-  </nav>
-</header> -->
-
-		
 
 		<!-- Banner -->
 			<div id="banner">
@@ -114,7 +157,7 @@ https://pixelarity.com/wide-angle
 					<div class="inner">
 						<img src="images/blueprint_hooper_5.jpeg" alt="" />
 						<h1>Build Confidence</h1>
-						<p>Basketball Audio Workouts</p>
+						<p>With Hoop-Print</p>
 					</div>
 				</article>
 				<article data-position="top right">
