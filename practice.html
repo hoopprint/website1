@@ -1053,6 +1053,84 @@ h1 {
 @media (max-width: 380px) {
     .practice-header { flex-wrap: wrap; }
 }
+
+/* BLUEPRINT VOLUME 01 — album-style workout collection */
+.blueprint-volume { max-width: 850px; margin: 0; scroll-margin-top: 24px; }
+.volume-cover { position: relative; isolation: isolate; overflow: hidden; min-height: 270px; display: flex; flex-direction: column; justify-content: center; padding: clamp(24px,5vw,56px); border: 1px solid rgba(143,194,255,.30); background: #071526; }
+.volume-art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.volume-overline, .volume-subtitle, .volume-meta, .volume-list-label { font-size: 11px; line-height: 1.5; font-weight: 800; letter-spacing: 2px; }
+.volume-overline { color: #8fc2ff; }
+.volume-title { font-size: clamp(44px,8vw,82px); font-weight: 900; line-height: .9; letter-spacing: -.055em; text-transform: uppercase; margin: 18px 0 22px; }
+.volume-title span { display: block; }
+.volume-subtitle { color: #d4e5f8; }
+.volume-subtitle::before { content: ''; display: block; width: 32px; height: 3px; background: var(--hp-blue); margin-bottom: 14px; }
+.volume-meta { color: #8fc2ff; margin: 22px 0 8px; }
+.volume-description { font-size: clamp(16px,2vw,19px); line-height: 1.55; color: #d4e5f8; max-width: 650px; margin: 0 0 28px; }
+.volume-list-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.volume-list-label { margin: 0; color: #a6c1df; }
+.volume-availability { color: #d4e5f8; font-size: 12px; font-weight: 700; }
+.volume-tracks { list-style: none; padding: 0; margin: 0; border-bottom: 1px solid var(--hp-line); }
+.volume-track { border-top: 1px solid var(--hp-line); }
+.volume-track-row { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; gap: 16px; align-items: center; min-height: 78px; padding: 16px 0; color: #fff; text-decoration: none; }
+.volume-number { font-size: 29px; font-weight: 900; font-style: italic; letter-spacing: -1px; color: #8799b0; }
+.volume-track-name { display: block; font-size: clamp(17px,2.5vw,23px); font-weight: 900; text-transform: uppercase; line-height: 1.2; overflow-wrap: anywhere; }
+.volume-track-status { display: block; font-size: 10px; font-weight: 800; letter-spacing: 1px; line-height: 1.5; color: #a3b5ca; margin-top: 6px; }
+.volume-track--upcoming .volume-track-name { color: #c2cddb; }
+.volume-track--available .volume-number, .volume-track--available .volume-track-status { color: #8fc2ff; }
+.volume-track--available .volume-track-row { background: rgba(11,124,255,.09); }
+.volume-track--available .volume-track-row:hover { background: rgba(11,124,255,.18); }
+.volume-play { display: grid; place-items: center; width: 46px; height: 46px; margin-right: 6px; border-radius: 50%; background: #0064d6; color: #fff; }
+.volume-lock { width: 22px; height: 22px; margin-right: 18px; color: #a3b5ca; }
+.volume-play svg { width: 20px; height: 20px; fill: currentColor; }
+.volume-lock svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.volume-track-row:focus-visible, .volume-join:focus-visible { outline: 2px solid var(--hp-blue-soft); outline-offset: 3px; }
+.volume-outro { padding: 28px 0 0; }
+.volume-outro h3 { font-size: clamp(23px,4vw,32px); line-height: 1.1; letter-spacing: -.5px; margin: 0 0 10px; }
+.volume-outro p { color: #d4e5f8; font-size: 15px; line-height: 1.55; margin: 0 0 18px; }
+.volume-join { display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 52px; padding: 15px 20px; background: #0064d6; border-radius: 3px; color: #fff; text-decoration: none; font-size: 12px; letter-spacing: 1px; font-weight: 900; }
+.volume-join:hover { background: #0059c2; }
+#lead-signup { scroll-margin-top: 24px; }
+@media (max-width: 700px) {
+    .volume-cover { min-height: 220px; padding: 24px 20px; }
+    .volume-title { font-size: clamp(38px,10.5vw,62px); }
+    .volume-overline, .volume-subtitle, .volume-meta, .volume-list-label { letter-spacing: 1.3px; }
+    .volume-track-row { grid-template-columns: 31px minmax(0,1fr) auto; gap: 11px; padding: 14px 0; min-height: 76px; }
+    .volume-number { font-size: 24px; }
+    .volume-play { width: 44px; height: 44px; margin-right: 3px; }
+    .volume-lock { margin-right: 14px; }
+    .volume-join { width: 100%; }
+}
+@media (max-width: 350px) { .volume-cover { padding: 20px 14px; } .volume-title { font-size: 35px; } .volume-track-name { font-size: 16px; } }
+
+/* Volume-first practice layout */
+.blueprint-volume { margin: 30px 0 0; }
+.volume-title { font-size: clamp(44px,8vw,82px); line-height: .9; letter-spacing: -.055em; margin: 18px 0 22px; }
+.volume-track--upcoming .volume-track-row { min-height: 60px; padding: 12px 0; }
+#library-screen > .coach-previews { width: 100%; max-width: 850px; margin: 48px 0 0; }
+.coach-previews-heading { margin: 0 0 10px; }
+.volume-coach-intro { margin: 0 0 16px; color: #b8c4d5; line-height: 1.5; font-size: 15px; }
+#lead-signup { max-width: 850px; margin-top: 42px !important; padding-top: 28px !important; }
+.volume-lead-kicker { margin: 0 0 12px; font-size: 11px; font-weight: 800; letter-spacing: 1.8px; line-height: 1.5; color: #8fc2ff; }
+#lead-signup .lead-eyebrow { max-width: 650px; }
+@media (max-width: 700px) {
+    .blueprint-volume { margin-top: 24px; }
+    .volume-title { font-size: clamp(35px,10.5vw,62px); }
+    .volume-track--upcoming .volume-track-row { min-height: 58px; padding: 12px 0; }
+    #library-screen > .coach-previews { margin-top: 34px; }
+    #lead-signup { margin-top: 34px !important; }
+}
+@media (max-width: 350px) { .volume-title { font-size: 35px; } }
+
+/* Upcoming tracks lead directly to early access. */
+.volume-track--upcoming .volume-track-row { cursor: pointer; }
+.volume-track--upcoming .volume-track-row:hover,
+.volume-track--upcoming .volume-track-row:focus-visible { background: rgba(11,124,255,.09); }
+.volume-track--upcoming .volume-track-row:hover .volume-track-name,
+.volume-track--upcoming .volume-track-row:focus-visible .volume-track-name { color: #fff; }
+.volume-track--upcoming .volume-track-row:hover .volume-lock,
+.volume-track--upcoming .volume-track-row:focus-visible .volume-lock { color: var(--hp-blue-soft); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 	
 </head>
@@ -1079,23 +1157,96 @@ h1 {
             </a>
         </header>
 
-        <div class="hero">
-
-            <h1>
-                Coach in<br>
-                your ear
-            </h1>
-
-            <div class="intro">
-                Guided basketball workouts built to help you train with purpose.
-                Press play, put the phone down, and get to work.
+        <!-- BLUEPRINT VOLUME 01: free preview and upcoming tracks -->
+        <section class="blueprint-volume" id="blueprint-volume" aria-labelledby="volume-title">
+            <div class="volume-cover">
+                <!-- Self-contained blueprint artwork; no new image file needed. -->
+                <svg class="volume-art" viewBox="0 0 850 320" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="vol-bg"><stop stop-color="#040b14"/><stop offset="1" stop-color="#163b66"/></linearGradient>
+                        <pattern id="vol-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#5a9bea" stroke-opacity=".19" stroke-width=".7"/></pattern>
+                        <linearGradient id="vol-shade"><stop stop-color="#040b14" stop-opacity=".82"/><stop offset=".65" stop-color="#040b14" stop-opacity=".18"/><stop offset="1" stop-color="#040b14" stop-opacity="0"/></linearGradient>
+                    </defs>
+                    <rect width="850" height="320" fill="url(#vol-bg)"/><rect width="850" height="320" fill="url(#vol-grid)"/>
+                    <g transform="translate(660 177) rotate(-24)" fill="none" stroke="#8fc2ff" stroke-opacity=".36" stroke-width="1.4">
+                        <circle r="140"/><circle r="149"/><ellipse rx="70" ry="140"/><path d="M-140 0Q0 80 140 0M-119-75Q0-15 119-75M-119 75Q0 133 119 75"/><path d="M-170 0H170M0-170V170" stroke-dasharray="5 7"/><circle r="165" stroke-dasharray="2 7" stroke-opacity=".18"/>
+                    </g>
+                    <rect width="850" height="320" fill="url(#vol-shade)"/>
+                </svg>
+                <div class="volume-overline">HOOP-PRINT PRESENTS</div>
+                <h1 class="volume-title" id="volume-title"><span>Blueprint</span><span>Vol. 01</span></h1>
+                <div class="volume-subtitle">THE FUNDAMENTALS</div>
             </div>
-
-            <a class="hero-cta" href="form-shooting.html">START FREE WORKOUT <span aria-hidden="true">→</span></a>
+            <p class="volume-meta">8 TRACKS · AUDIO-GUIDED BASKETBALL TRAINING</p>
+            <p class="volume-description">Every great player starts with a foundation. From shooting and ball handling to footwork and defense, build the fundamentals of a complete basketball game. One track at a time.</p>
+            <div class="volume-list-header">
+                <h3 class="volume-list-label">VOLUME 1 TRACKLIST</h3>
+                <span class="volume-availability">1 of 8 available · 7 waiting for you</span>
+            </div>
+            <ol class="volume-tracks">
+                <li class="volume-track volume-track--available">
+                    <a class="volume-track-row" href="form-shooting.html" aria-label="Form Shooting, start free workout">
+                        <span class="volume-number" aria-hidden="true">01</span>
+                        <span><span class="volume-track-name">Form Shooting</span><span class="volume-track-status">FREE PREVIEW · BALL + HOOP</span></span>
+                        <span class="volume-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></svg></span>
+                    </a>
+                </li>
+                <li class="volume-track volume-track--upcoming">
+                    <a class="volume-track-row" href="#lead-signup" aria-label="Stationary Dribbling, get early access">
+                        <span class="volume-number" aria-hidden="true">02</span>
+                        <span><span class="volume-track-name">Stationary Dribbling</span></span>
+                        <span class="volume-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+                    </a>
+                </li>
+                <li class="volume-track volume-track--upcoming">
+                    <a class="volume-track-row" href="#lead-signup" aria-label="Basic Layups, get early access">
+                        <span class="volume-number" aria-hidden="true">03</span>
+                        <span><span class="volume-track-name">Basic Layups</span></span>
+                        <span class="volume-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+                    </a>
+                </li>
+                <li class="volume-track volume-track--upcoming">
+                    <a class="volume-track-row" href="#lead-signup" aria-label="Offensive Footwork, get early access">
+                        <span class="volume-number" aria-hidden="true">04</span>
+                        <span><span class="volume-track-name">Offensive Footwork</span></span>
+                        <span class="volume-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+                    </a>
+                </li>
+                <li class="volume-track volume-track--upcoming">
+                    <a class="volume-track-row" href="#lead-signup" aria-label="Spacing the Floor, get early access">
+                        <span class="volume-number" aria-hidden="true">05</span>
+                        <span><span class="volume-track-name">Spacing the Floor</span></span>
+                        <span class="volume-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+                    </a>
+                </li>
+                <li class="volume-track volume-track--upcoming">
+                    <a class="volume-track-row" href="#lead-signup" aria-label="Defensive Footwork, get early access">
+                        <span class="volume-number" aria-hidden="true">06</span>
+                        <span><span class="volume-track-name">Defensive Footwork</span></span>
+                        <span class="volume-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+                    </a>
+                </li>
+                <li class="volume-track volume-track--upcoming">
+                    <a class="volume-track-row" href="#lead-signup" aria-label="Closeouts &amp; Containment, get early access">
+                        <span class="volume-number" aria-hidden="true">07</span>
+                        <span><span class="volume-track-name">Closeouts &amp; Containment</span></span>
+                        <span class="volume-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+                    </a>
+                </li>
+                <li class="volume-track volume-track--upcoming">
+                    <a class="volume-track-row" href="#lead-signup" aria-label="Rebounding &amp; Boxing Out, get early access">
+                        <span class="volume-number" aria-hidden="true">08</span>
+                        <span><span class="volume-track-name">Rebounding &amp; Boxing Out</span></span>
+                        <span class="volume-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+                    </a>
+                </li>
+            </ol>
+        </section>
 
             <!-- MEET YOUR COACHES: voice introductions -->
             <section class="coach-previews" aria-labelledby="coach-previews-title">
-                <div class="coach-previews-heading" id="coach-previews-title">/ MEET YOUR COACHES</div>
+                <h2 class="coach-previews-heading" id="coach-previews-title">/ MEET YOUR COACHES</h2>
+                <p class="volume-coach-intro">Meet the voices guiding your workouts. Tap play to hear an introduction.</p>
                 <div class="coach-preview-grid">
                     <div class="coach-preview-card coach-preview-card--male">
                         <button type="button" class="coach-preview-play" data-voice="brock"
@@ -1117,30 +1268,11 @@ h1 {
                 <audio id="voice-preview-audio" preload="none"></audio>
             </section>
 
-
-		<div class="eyebrow" style="margin-top: 26px;">
-		    PREVIEW ACCESS · HOOP-PRINT BLUEPRINT VOL. 1
-		</div>
-			
-        </div>
-
-
-        <!-- PREVIEW -->
-        <section class="category" aria-labelledby="preview-title">
-            <div class="category-title" id="preview-title">Preview</div>
-            <a class="workout" data-order="01" data-page="form-shooting.html"
-               data-title="Form Shooting" href="form-shooting.html"
-               style="text-decoration:none;color:inherit">
-                <div class="workout-name">Form Shooting</div>
-                <div class="workout-meta">BALL + HOOP · MALE / FEMALE AUDIO</div>
-                <div class="workout-button">START WORKOUT →</div>
-            </a>
-        </section>
-
         <!-- COMBINED WAITLIST AND PLAYER PREFERENCES -->
         <section class="lead-box" id="lead-signup" aria-labelledby="lead-title">
+            <p class="volume-lead-kicker">THIS IS JUST THE BEGINNING.</p>
             <h2 class="lead-title" id="lead-title">Get Early Access</h2>
-            <p class="lead-eyebrow">Join the waitlist and get the complete Blueprint Volume 1 when it's released (limited free copies).</p>
+            <p class="lead-eyebrow">Train beyond the free preview. Join the waitlist for all eight Blueprint Volume 1 workouts when they’re released (limited free copies).</p>
             <form class="lead-form" id="lead-form">
                 <div class="preference-field email-field">
                     <label for="lead-email">Email Address (Required)</label>
@@ -1218,9 +1350,7 @@ h1 {
             <div class="lead-note">By submitting, you agree to receive Hoop-Print workout and product updates. Unsubscribe anytime.</div>
         </section>
 
-        <div class="coming-soon">
-            HOOP-PRINT Audio Coaching — MORE UPDATES COMING SOON
-        </div>
+
 
 
 
@@ -1872,7 +2002,7 @@ voicePreviewAudio.addEventListener("ended", () => {
     updateVoicePreviewButtons();
 });
 // Opening or playing a workout stops a voice introduction.
-document.querySelectorAll(".workout, .hero-cta").forEach(card => {
+document.querySelectorAll(".workout, .volume-track--available a").forEach(card => {
     card.addEventListener("click", () => voicePreviewAudio.pause(), {capture:true});
 });
 audio.addEventListener("play", () => voicePreviewAudio.pause());
